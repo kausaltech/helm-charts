@@ -330,3 +330,7 @@ djangoCronJobs: []
   # - name: backup-cronjob
   #   command: backup.sh
   #   schedule: "0 3 * * *"  # daily at 3 a.m.
+  #   restartPolicy: Never  # Run retries in new Pods. Defaults to OnFailure.
+  #   successfulJobsHistoryLimit: 1  # Chart default
+  #   failedJobsHistoryLimit: 2  # Kubernetes defaults to 1 when omitted.
+  #   backoffLimit: 2  # Kubernetes defaults to 6 when omitted.

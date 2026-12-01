@@ -10,12 +10,18 @@ metadata:
   {{- end }}
 spec:
   schedule: {{ .schedule }}
-  successfulJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: {{ dig "successfulJobsHistoryLimit" 1 . }}
+  {{- if hasKey . "failedJobsHistoryLimit" }}
+  failedJobsHistoryLimit: {{ .failedJobsHistoryLimit }}
+  {{- end }}
   jobTemplate:
     spec:
+      {{- if hasKey . "backoffLimit" }}
+      backoffLimit: {{ .backoffLimit }}
+      {{- end }}
       template:
         spec:
-          restartPolicy: OnFailure
+          restartPolicy: {{ .restartPolicy | default "OnFailure" }}
           {{- with $.Values.imagePullSecrets }}
           imagePullSecrets:
             {{- toYaml . | nindent 12 }}
