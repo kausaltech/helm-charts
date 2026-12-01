@@ -2,6 +2,24 @@ apiVersion: v1
 entries:
   django:
   - apiVersion: v2
+    created: "2026-12-01T11:46:13.002395162Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey.io/valkey-helm
+      version: ^0.11.0
+    - condition: elasticsearch.enabled
+      name: elasticsearch
+      repository: https://charts.bitnami.com/bitnami
+      version: 21.3.2
+    description: Deploy Django in Kubernetes
+    digest: a2d6c7d43902d8dcf7fe2fbfe2cf1f7ab00b754777d41a578b4cffbbcd4bd28f
+    name: django
+    type: application
+    urls:
+    - https://github.com/kausaltech/helm-charts/releases/download/django-0.10.1/django-0.10.1.tgz
+    version: 0.10.1
+  - apiVersion: v2
     created: "2026-09-24T08:08:07.432145195Z"
     dependencies:
     - condition: valkey.enabled
@@ -1048,4 +1066,4 @@ entries:
     urls:
     - https://github.com/kausaldev/helm-charts/releases/download/nextjs-0.2.1/nextjs-0.2.1.tgz
     version: 0.2.1
-generated: "2026-11-26T16:53:37.719487418Z"
+generated: "2026-12-01T11:46:13.002573411Z"
